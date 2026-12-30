@@ -1,31 +1,258 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Portfolio / CV | Moussa Hissein</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Découvrez le parcours académique et professionnel de Moussa Hissein.">
+
+    <title>Portfolio / CV | Moussa Hissein</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header>
-    <strong>Moussa Hissein</strong>
-    <nav aria-label="Navigation principale"><a href="index.html">Accueil</a><a href="apropos.html">À propos</a><a href="portfolio.html" aria-current="page">Portfolio / CV</a><a href="contact.html">Contact</a></nav>
-  </header>
-  <main>
-    <h1>Portfolio et CV</h1>
-    <h2>Mon projet</h2>
-    <article>
-      <img src="images/projet.svg" alt="Illustration du projet" width="300" height="300" loading="lazy">
-      <div><h3>Mon site web personnel</h3>
-      <p><b>Objectif :</b> présenter mon profil, mon parcours et mes compétences.<br><b>Réalisation :</b> conception de quatre pages en HTML et CSS, avec une navigation commune, des images et une mise en page adaptée aux écrans mobiles.<br><b>Compétences mobilisées :</b> structuration de contenu HTML, styles CSS et adaptation responsive.</p></div>
-    </article>
-    <h2>Expériences</h2>
-    <ul><li><b>Zina Istanbul :</b> expérience en négociation commerciale; reconnu comme meilleur négociateur.</li></ul>
-    <h2>Compétences</h2>
-    <ul class="tags"><li>Négociation commerciale</li><li>Outils numériques</li></ul>
-  </main>
-  <footer>
-    <p>© 2027 Moussa Hissein.</p>
-  </footer>
+
+    <!-- EN-TÊTE -->
+    <header class="header">
+
+        <a href="index.html" class="logo">
+            Moussa Hissein
+        </a>
+
+        <nav class="navbar" aria-label="Navigation principale">
+
+            <a href="index.html">Accueil</a>
+
+            <a href="apropos.html">À propos</a>
+
+            <a href="portfolio.html" class="active">Portfolio / CV</a>
+
+            <a href="contact.html">Contact</a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- CONTENU PRINCIPAL -->
+    <main class="portfolio-container">
+
+        <h1>Mon Portfolio / CV</h1>
+
+        <p class="portfolio-intro">
+            Découvrez mon parcours académique, mes compétences
+            et mon expérience professionnelle.
+        </p>
+
+
+        <!-- PROFIL -->
+        <section class="cv-profile">
+
+            <div class="cv-photo">
+
+                <img src="images/moussa.jpg"
+                     alt="Portrait de Moussa Hissein">
+
+            </div>
+
+            <div class="cv-information">
+
+                <h2>Moussa Hissein</h2>
+
+                <h3>Étudiant en deuxième année de MTIC</h3>
+
+                <p>
+                    Étudiant à l'École Nationale Supérieure des
+                    Technologies de l'Information et de la
+                    Communication (ENASTIC).
+                </p>
+
+                <p>
+                    Intéressé par les outils numériques,
+                    le développement web et la négociation commerciale.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORMATION -->
+        <section class="cv-section">
+
+            <h2>Formation académique</h2>
+
+            <div class="timeline">
+
+                <article class="timeline-item">
+
+                    <span class="timeline-date">
+                        2025 - Aujourd'hui
+                    </span>
+
+                    <h3>Formation en MTIC</h3>
+
+                    <p>
+                        Deuxième année de formation à l'ENASTIC.
+                    </p>
+
+                </article>
+
+
+                <article class="timeline-item">
+
+                    <span class="timeline-date">
+                        2025
+                    </span>
+
+                    <h3>Baccalauréat</h3>
+
+                    <p>
+                        Diplôme obtenu au lycée Fort-Lamy.
+                    </p>
+
+                </article>
+
+
+                <article class="timeline-item">
+
+                    <h3>Études secondaires</h3>
+
+                    <p>
+                        Collège Ibn Madjir.
+                    </p>
+
+                </article>
+
+
+                <article class="timeline-item">
+
+                    <h3>Études primaires</h3>
+
+                    <p>
+                        École Prospérité.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- COMPETENCES -->
+        <section class="cv-section">
+
+            <h2>Mes compétences</h2>
+
+            <div class="cv-skills">
+
+                <article class="cv-skill-card">
+
+                    <h3>Négociation commerciale</h3>
+
+                    <p>
+                        Expérience acquise dans le domaine commercial.
+                    </p>
+
+                </article>
+
+
+                <article class="cv-skill-card">
+
+                    <h3>Outils numériques</h3>
+
+                    <p>
+                        Utilisation des outils numériques.
+                    </p>
+
+                </article>
+
+
+                <article class="cv-skill-card">
+
+                    <h3>HTML et CSS</h3>
+
+                    <p>
+                        Réalisation et mise en forme de pages web
+                        dans le cadre de ce projet.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPERIENCE -->
+        <section class="cv-section">
+
+            <h2>Expérience professionnelle</h2>
+
+            <article class="experience-card">
+
+                <h3>Zina Istanbul</h3>
+
+                <span class="experience-label">
+                    Négociation commerciale
+                </span>
+
+                <p>
+                    Expérience dans le domaine de la négociation
+                    commerciale, avec une reconnaissance comme
+                    meilleur négociateur.
+                </p>
+
+            </article>
+
+        </section>
+
+
+        <!-- OBJECTIF -->
+        <section class="cv-section">
+
+            <h2>Mon objectif professionnel</h2>
+
+            <p>
+                Continuer à développer mes connaissances dans
+                le domaine du numérique, améliorer mes compétences
+                techniques et renforcer mon expérience professionnelle.
+            </p>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="cv-contact">
+
+            <h2>Intéressé par mon profil ?</h2>
+
+            <p>
+                N'hésitez pas à me contacter pour échanger.
+            </p>
+
+            <a href="contact.html" class="btn">
+                Me contacter
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- PIED DE PAGE -->
+    <footer class="footer">
+
+        <p>
+            © 2027 Moussa Hissein. Tous droits réservés.
+        </p>
+
+    </footer>
+
 </body>
+
 </html>
