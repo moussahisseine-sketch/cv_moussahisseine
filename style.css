@@ -1,401 +1,370 @@
-```css
+/* ==============================
+   1. VARIABLES ET RÉINITIALISATION
+================================ */
+
 :root {
-  color-scheme: light;
-  --bleu: #123a78;
-  --jaune: #f2b81f;
-  --fond: #fff;
-  --texte: #1d2433;
-  --doux: #eef2f9;
-  --bordure: #ccd5e5;
-  --focus: #ffdf70;
+    --bleu: #123a78;
+    --bleu-fonce: #0b2854;
+    --jaune: #f2b81f;
+    --fond: #ffffff;
+    --texte: #1d2433;
+    --doux: #eef2f9;
+    --bordure: #ccd5e5;
+    --ombre: 0 5px 20px rgba(0, 0, 0, 0.08);
 }
 
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
 }
 
 body {
-  min-height: 100vh;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  font-family: "Trebuchet MS", Verdana, sans-serif;
-  line-height: 1.6;
-  color: var(--texte);
-  background: var(--fond);
-  overflow-x: hidden;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--fond);
+    color: var(--texte);
+    line-height: 1.7;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* HEADER */
-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem 1.5rem;
-  padding: 1rem clamp(1rem, 5vw, 5rem);
-  color: #fff;
-  background: var(--bleu);
-}
-
-header strong {
-  font-size: clamp(1rem, 2vw, 1.15rem);
-}
-
-/* NAVIGATION */
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.35rem 0.65rem;
-}
-
-nav a {
-  display: inline-block;
-  padding: 0.5rem 0.65rem;
-  border-radius: 0.25rem;
-  color: #fff;
-  text-decoration: none;
-}
-
-nav a[aria-current="page"] {
-  box-shadow: inset 0 -3px var(--jaune);
+img {
+    max-width: 100%;
+    display: block;
 }
 
 a {
-  color: var(--bleu);
-  overflow-wrap: anywhere;
-  text-underline-offset: 0.18em;
+    text-decoration: none;
+    color: inherit;
 }
 
-a:hover {
-  text-decoration-thickness: 2px;
+
+/* ==============================
+   2. EN-TÊTE ET NAVIGATION
+================================ */
+
+.header {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 7%;
+    background: var(--bleu);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
-/* ACCESSIBILITÉ */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-textarea:focus-visible {
-  outline: 3px solid var(--focus);
-  outline-offset: 3px;
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    white-space: nowrap;
 }
 
-header a:focus-visible {
-  outline-color: #fff;
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
 }
 
-/* CONTENU PRINCIPAL */
+.navbar a {
+    color: white;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.navbar a:hover,
+.navbar a.active {
+    color: var(--jaune);
+}
+
+
+/* ==============================
+   3. CONTENU PRINCIPAL
+================================ */
+
 main {
-  width: min(100%, 72rem);
-  flex: 1;
-  margin-inline: auto;
-  padding: clamp(1.25rem, 5vw, 3.5rem)
-           clamp(1rem, 5vw, 4rem);
+    width: 100%;
+    flex: 1;
 }
 
 h1 {
-  margin: 0 0 1.25rem;
-  color: var(--bleu);
-  font-size: clamp(1.8rem, 5vw, 3.2rem);
-  line-height: 1.15;
-  overflow-wrap: anywhere;
+    color: var(--bleu);
+    font-size: clamp(26px, 4vw, 36px);
+    margin-bottom: 25px;
+    text-align: center;
 }
 
 h2 {
-  margin-top: 2.5rem;
-  color: var(--bleu);
-  font-size: clamp(1.3rem, 3vw, 1.8rem);
-  line-height: 1.25;
+    color: var(--bleu);
+    font-size: 22px;
+    margin-bottom: 15px;
 }
 
-h3 {
-  margin-top: 0;
-  color: var(--bleu);
+p {
+    margin-bottom: 15px;
 }
 
-/* IMAGES */
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
+
+/* ==============================
+   4. PAGE À PROPOS
+================================ */
+
+.about-container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 50px auto;
 }
 
-/* SECTION HERO */
-.hero {
-  display: flex;
-  flex-wrap: wrap-reverse;
-  align-items: center;
-  justify-content: space-between;
-  gap: clamp(1.5rem, 5vw, 3rem);
-  min-height: min(60vh, 38rem);
+.about-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+
+    background: var(--doux);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 40px;
 }
 
-.hero > div {
-  flex: 1 1 18rem;
-  min-width: 0;
+.about-image {
+    flex: 0 0 260px;
 }
 
-.hero img {
-  width: min(100%, 15rem);
-  height: auto;
-  flex: 0 1 15rem;
-  aspect-ratio: 1;
-  margin-inline: auto;
-  border: 0.5rem solid var(--jaune);
-  border-radius: 50%;
-  object-fit: cover;
+.about-image img {
+    width: 260px;
+    height: 300px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 15px;
+    box-shadow: var(--ombre);
 }
 
-/* BOUTONS */
-.btn {
-  display: inline-block;
-  min-height: 2.75rem;
-  margin: 0.25rem 0.5rem 0.25rem 0;
-  padding: 0.65rem 1.1rem;
-  border: 2px solid transparent;
-  border-radius: 0.4rem;
-  color: var(--texte);
-  background: var(--jaune);
-  font: inherit;
-  font-weight: 700;
-  line-height: 1.35;
-  text-align: center;
-  text-decoration: none;
-  cursor: pointer;
+.about-text {
+    flex: 1;
 }
 
-.btn:hover {
-  border-color: var(--bleu);
-  text-decoration: none;
+.about-section {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+    box-shadow: var(--ombre);
 }
 
-/* COMPÉTENCES / TAGS */
+.about-list {
+    padding-left: 25px;
+}
+
+.about-list li {
+    margin-bottom: 12px;
+}
+
 .tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  padding: 0;
-  list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    list-style: none;
 }
 
 .tags li {
-  padding: 0.3rem 0.9rem;
-  border-radius: 0.35rem;
-  background: var(--doux);
+    background: var(--doux);
+    color: var(--bleu);
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-weight: bold;
 }
 
-/* ARTICLES */
-article {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 1.25rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--bordure);
-}
 
-article img {
-  width: min(100%, 14rem);
-  height: auto;
-  flex: 0 1 14rem;
-  aspect-ratio: 4 / 3;
-  border-radius: 0.5rem;
-  object-fit: cover;
-}
+/* ==============================
+   5. FORMULAIRES
+================================ */
 
-article div {
-  flex: 1 1 16rem;
-  min-width: 0;
-}
-
-/* FORMULAIRE */
 form {
-  display: grid;
-  gap: 0.45rem;
-  width: min(100%, 32rem);
-  margin-top: 1.5rem;
+    width: 100%;
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
 }
 
 input,
 textarea {
-  width: 100%;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: 0.65rem 0.75rem;
-  border: 1px solid #8b97ad;
-  border-radius: 0.4rem;
-  color: var(--texte);
-  background: #fff;
-  font: inherit;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 20px;
+    border: 1px solid var(--bordure);
+    border-radius: 7px;
+    font-size: 16px;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--bleu);
+    border-color: var(--bleu);
 }
 
 textarea {
-  min-height: 8rem;
-  resize: vertical;
+    resize: vertical;
 }
 
-form .btn {
-  justify-self: start;
-  margin-top: 0.6rem;
+
+/* ==============================
+   6. BOUTONS
+================================ */
+
+.btn {
+    display: inline-block;
+    background: var(--bleu);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
 }
 
-/* FOOTER */
-footer {
-  padding: 1rem clamp(1rem, 5vw, 5rem);
-  background: var(--doux);
-  text-align: center;
+.btn:hover {
+    background: var(--bleu-fonce);
+    transform: translateY(-2px);
 }
 
-footer p {
-  margin: 0;
-}
 
-footer a {
-  display: inline-block;
-  margin: 0.25rem 0 0.25rem 0.8rem;
-}
+/* ==============================
+   7. PIED DE PAGE
+================================ */
 
-/* TABLETTES */
-@media screen and (max-width: 768px) {
-
-  header {
-    justify-content: center;
+.footer {
+    width: 100%;
+    background: var(--bleu-fonce);
+    color: white;
     text-align: center;
-  }
-
-  nav {
-    width: 100%;
-  }
-
-  main {
-    padding: 2rem 1.5rem;
-  }
-
-  .hero {
-    min-height: auto;
-    text-align: center;
-  }
-
-  .hero > div {
-    flex-basis: 100%;
-  }
-
-  .hero img {
-    flex-basis: 13rem;
-    width: min(13rem, 60vw);
-  }
-
-  .tags {
-    justify-content: center;
-  }
+    padding: 20px;
+    margin-top: auto;
 }
 
-/* TÉLÉPHONES */
-@media screen and (max-width: 480px) {
-
-  header {
-    padding: 1rem;
-    flex-direction: column;
-  }
-
-  nav {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.2rem;
-  }
-
-  nav a {
-    width: 100%;
-    padding: 0.55rem;
-    text-align: center;
-  }
-
-  main {
-    padding: 1.5rem 1rem;
-  }
-
-  h1 {
-    font-size: 1.9rem;
-  }
-
-  h2 {
-    font-size: 1.4rem;
-  }
-
-  .hero {
-    gap: 1.5rem;
-  }
-
-  .hero img {
-    width: min(11rem, 65vw);
-    flex-basis: 11rem;
-  }
-
-  article {
-    flex-direction: column;
-  }
-
-  article img {
-    width: 100%;
-    max-height: 15rem;
-    flex-basis: auto;
-    object-fit: cover;
-  }
-
-  article div {
-    width: 100%;
-  }
-
-  .btn {
-    max-width: 100%;
-  }
-
-  form {
-    width: 100%;
-  }
-
-  footer {
-    padding: 1rem;
-  }
-
-  footer a {
-    margin-left: 0.3rem;
-  }
+.footer p {
+    margin: 0;
 }
 
-/* TRÈS PETITS ÉCRANS */
-@media screen and (max-width: 320px) {
 
-  h1 {
-    font-size: 1.6rem;
-  }
+/* ==============================
+   8. RESPONSIVITÉ TABLETTES
+================================ */
 
-  main {
-    padding-inline: 0.75rem;
-  }
+@media screen and (max-width: 900px) {
 
-  .btn {
-    width: 100%;
-    margin-right: 0;
-  }
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
 
-  .hero img {
-    width: 9rem;
-    flex-basis: 9rem;
-  }
+    .navbar {
+        gap: 18px;
+    }
+
+    .about-hero {
+        gap: 25px;
+    }
+
 }
 
-/* RÉDUCTION DES ANIMATIONS */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
+
+/* ==============================
+   9. RESPONSIVITÉ TÉLÉPHONES
+================================ */
+
+@media screen and (max-width: 600px) {
+
+    .header {
+        padding: 18px 12px;
+        flex-direction: column;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .navbar {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+    .about-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .about-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    .about-image {
+        flex: none;
+    }
+
+    .about-image img {
+        width: 210px;
+        height: 240px;
+        margin: auto;
+    }
+
+    .about-section {
+        padding: 18px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    form {
+        width: 100%;
+    }
+
+    .tags {
+        justify-content: center;
+    }
+
 }
-```
+
+
+/* ==============================
+   10. PETITS ÉCRANS
+================================ */
+
+@media screen and (max-width: 360px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .about-image img {
+        width: 180px;
+        height: 210px;
+    }
+
+}
