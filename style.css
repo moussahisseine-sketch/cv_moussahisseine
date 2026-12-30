@@ -1,6 +1,6 @@
-/* ==============================
-   1. VARIABLES ET RÉINITIALISATION
-================================ */
+/* =====================================================
+   1. VARIABLES ET CONFIGURATION GÉNÉRALE
+===================================================== */
 
 :root {
     --bleu: #123a78;
@@ -43,15 +43,25 @@ a {
     color: inherit;
 }
 
+main {
+    width: 100%;
+    flex: 1;
+}
 
-/* ==============================
+p {
+    margin-bottom: 15px;
+}
+
+
+/* =====================================================
    2. EN-TÊTE ET NAVIGATION
-================================ */
+===================================================== */
 
 .header {
     width: 100%;
     min-height: 75px;
     padding: 15px 7%;
+
     background: var(--bleu);
     color: white;
 
@@ -88,14 +98,9 @@ a {
 }
 
 
-/* ==============================
-   3. CONTENU PRINCIPAL
-================================ */
-
-main {
-    width: 100%;
-    flex: 1;
-}
+/* =====================================================
+   3. TITRES
+===================================================== */
 
 h1 {
     color: var(--bleu);
@@ -110,271 +115,58 @@ h2 {
     margin-bottom: 15px;
 }
 
-p {
-    margin-bottom: 15px;
+h3 {
+    line-height: 1.4;
 }
 
 
-/* ==============================
-   4. PAGE À PROPOS
-================================ */
-
-.about-container {
-    width: 90%;
-    max-width: 1100px;
-    margin: 50px auto;
-}
-
-.about-hero {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 45px;
-
-    background: var(--doux);
-    padding: 30px;
-    border-radius: 15px;
-    margin-bottom: 40px;
-}
-
-.about-image {
-    flex: 0 0 260px;
-}
-
-.about-image img {
-    width: 260px;
-    height: 300px;
-    object-fit: cover;
-    object-position: center;
-    border-radius: 15px;
-    box-shadow: var(--ombre);
-}
-
-.about-text {
-    flex: 1;
-}
-
-.about-section {
-    background: white;
-    padding: 25px;
-    margin-bottom: 25px;
-    border: 1px solid var(--bordure);
-    border-radius: 12px;
-    box-shadow: var(--ombre);
-}
-
-.about-list {
-    padding-left: 25px;
-}
-
-.about-list li {
-    margin-bottom: 12px;
-}
-
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    list-style: none;
-}
-
-.tags li {
-    background: var(--doux);
-    color: var(--bleu);
-    padding: 10px 18px;
-    border-radius: 25px;
-    font-weight: bold;
-}
-
-
-/* ==============================
-   5. FORMULAIRES
-================================ */
-
-form {
-    width: 100%;
-    max-width: 650px;
-    margin: 25px auto;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 7px;
-}
-
-input,
-textarea {
-    width: 100%;
-    padding: 13px;
-    margin-bottom: 20px;
-    border: 1px solid var(--bordure);
-    border-radius: 7px;
-    font-size: 16px;
-    font-family: inherit;
-}
-
-input:focus,
-textarea:focus {
-    outline: 2px solid var(--bleu);
-    border-color: var(--bleu);
-}
-
-textarea {
-    resize: vertical;
-}
-
-
-/* ==============================
-   6. BOUTONS
-================================ */
+/* =====================================================
+   4. BOUTONS
+===================================================== */
 
 .btn {
     display: inline-block;
+
     background: var(--bleu);
     color: white;
+
     padding: 12px 25px;
-    border: none;
+    border: 2px solid var(--bleu);
     border-radius: 7px;
+
     font-size: 16px;
+    font-weight: bold;
+
     cursor: pointer;
+    text-align: center;
     transition: 0.3s;
 }
 
 .btn:hover {
     background: var(--bleu-fonce);
+    border-color: var(--bleu-fonce);
     transform: translateY(-2px);
 }
 
+.btn-outline {
+    background: transparent;
+    color: var(--bleu);
+}
 
-/* ==============================
-   7. PIED DE PAGE
-================================ */
-
-.footer {
-    width: 100%;
-    background: var(--bleu-fonce);
+.btn-outline:hover {
+    background: var(--bleu);
     color: white;
-    text-align: center;
-    padding: 20px;
-    margin-top: auto;
-}
-
-.footer p {
-    margin: 0;
 }
 
 
-/* ==============================
-   8. RESPONSIVITÉ TABLETTES
-================================ */
-
-@media screen and (max-width: 900px) {
-
-    .header {
-        justify-content: center;
-        text-align: center;
-    }
-
-    .navbar {
-        gap: 18px;
-    }
-
-    .about-hero {
-        gap: 25px;
-    }
-
-}
-
-
-/* ==============================
-   9. RESPONSIVITÉ TÉLÉPHONES
-================================ */
-
-@media screen and (max-width: 600px) {
-
-    .header {
-        padding: 18px 12px;
-        flex-direction: column;
-    }
-
-    .logo {
-        font-size: 21px;
-    }
-
-    .navbar {
-        width: 100%;
-        gap: 12px;
-    }
-
-    .navbar a {
-        font-size: 13px;
-    }
-
-    .about-container {
-        width: 92%;
-        margin: 30px auto;
-    }
-
-    .about-hero {
-        flex-direction: column;
-        text-align: center;
-        padding: 20px;
-    }
-
-    .about-image {
-        flex: none;
-    }
-
-    .about-image img {
-        width: 210px;
-        height: 240px;
-        margin: auto;
-    }
-
-    .about-section {
-        padding: 18px;
-    }
-
-    h2 {
-        font-size: 19px;
-    }
-
-    form {
-        width: 100%;
-    }
-
-    .tags {
-        justify-content: center;
-    }
-
-}
-
-
-/* ==============================
-   10. PETITS ÉCRANS
-================================ */
-
-@media screen and (max-width: 360px) {
-
-    .navbar {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .about-image img {
-        width: 180px;
-        height: 210px;
-    }
-
-}
-/* =================================
-   PAGE D'ACCUEIL
-================================= */
+/* =====================================================
+   5. PAGE ACCUEIL
+===================================================== */
 
 .home-container {
     width: 90%;
     max-width: 1150px;
+
     margin: 60px auto;
 
     display: flex;
@@ -389,6 +181,7 @@ textarea {
 
 .welcome {
     display: inline-block;
+
     color: var(--bleu);
     background: var(--doux);
 
@@ -429,17 +222,6 @@ textarea {
     gap: 15px;
 }
 
-.btn-outline {
-    background: transparent;
-    color: var(--bleu);
-    border: 2px solid var(--bleu);
-}
-
-.btn-outline:hover {
-    background: var(--bleu);
-    color: white;
-}
-
 .home-image {
     flex: 0 0 350px;
 }
@@ -456,11 +238,12 @@ textarea {
 }
 
 
-/* DOMAINES D'INTERET */
+/* DOMAINES D'INTÉRÊT */
 
 .home-skills {
     width: 90%;
     max-width: 1150px;
+
     margin: 70px auto;
     text-align: center;
 }
@@ -471,7 +254,7 @@ textarea {
 
 .skills-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 25px;
     margin-top: 30px;
 }
@@ -500,71 +283,306 @@ textarea {
 }
 
 
-/* RESPONSIVITE */
+/* =====================================================
+   6. PAGE À PROPOS
+===================================================== */
 
-@media screen and (max-width: 768px) {
+.about-container {
+    width: 90%;
+    max-width: 1100px;
 
-    .home-container {
-        flex-direction: column-reverse;
-        text-align: center;
-        margin: 35px auto;
-    }
-
-    .home-content h1 {
-        text-align: center;
-    }
-
-    .home-image {
-        flex: none;
-    }
-
-    .home-image img {
-        width: 250px;
-        height: 280px;
-    }
-
-    .home-buttons {
-        justify-content: center;
-    }
-
-    .skills-grid {
-        grid-template-columns: 1fr;
-    }
-
+    margin: 50px auto;
 }
 
-@media screen and (max-width: 400px) {
+.about-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
 
-    .home-buttons {
-        flex-direction: column;
-    }
+    background: var(--doux);
 
-    .home-buttons .btn {
-        width: 100%;
-        text-align: center;
-    }
+    padding: 30px;
+    border-radius: 15px;
 
-    .home-image img {
-        width: 210px;
-        height: 240px;
-    }
-
+    margin-bottom: 40px;
 }
-/* =================================
-   PAGE CONTACT
-================================= */
+
+.about-image {
+    flex: 0 0 260px;
+}
+
+.about-image img {
+    width: 260px;
+    height: 300px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 15px;
+    box-shadow: var(--ombre);
+}
+
+.about-text {
+    flex: 1;
+}
+
+.about-section {
+    background: white;
+
+    padding: 25px;
+    margin-bottom: 25px;
+
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+
+    box-shadow: var(--ombre);
+}
+
+.about-list {
+    padding-left: 25px;
+}
+
+.about-list li {
+    margin-bottom: 12px;
+}
+
+
+/* COMPÉTENCES */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    list-style: none;
+}
+
+.tags li {
+    background: var(--doux);
+    color: var(--bleu);
+
+    padding: 10px 18px;
+    border-radius: 25px;
+
+    font-weight: bold;
+}
+
+
+/* =====================================================
+   7. PAGE PORTFOLIO / CV
+===================================================== */
+
+.portfolio-container {
+    width: 90%;
+    max-width: 1100px;
+
+    margin: 50px auto;
+}
+
+.portfolio-intro {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+
+/* PROFIL */
+
+.cv-profile {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+
+    padding: 30px;
+    margin-bottom: 40px;
+
+    background: var(--doux);
+    border-radius: 15px;
+}
+
+.cv-photo {
+    flex-shrink: 0;
+}
+
+.cv-photo img {
+    width: 200px;
+    height: 220px;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 12px;
+}
+
+.cv-information {
+    flex: 1;
+}
+
+.cv-information h2 {
+    font-size: 28px;
+}
+
+.cv-information h3 {
+    color: var(--bleu);
+    margin-bottom: 15px;
+}
+
+
+/* SECTIONS CV */
+
+.cv-section {
+    padding: 25px;
+    margin-bottom: 30px;
+
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
+
+    box-shadow: var(--ombre);
+}
+
+
+/* PARCOURS ACADÉMIQUE */
+
+.timeline {
+    border-left: 3px solid var(--jaune);
+
+    padding-left: 25px;
+    margin-left: 10px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+}
+
+.timeline-item::before {
+    content: "";
+
+    position: absolute;
+
+    width: 13px;
+    height: 13px;
+
+    background: var(--bleu);
+    border-radius: 50%;
+
+    left: -33px;
+    top: 6px;
+}
+
+.timeline-date {
+    display: inline-block;
+
+    color: var(--bleu);
+    font-weight: bold;
+
+    margin-bottom: 7px;
+}
+
+.timeline-item h3 {
+    margin-bottom: 5px;
+    color: var(--bleu);
+}
+
+
+/* COMPÉTENCES CV */
+
+.cv-skills {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cv-skill-card {
+    background: var(--doux);
+
+    padding: 22px;
+    border-radius: 10px;
+
+    transition: 0.3s;
+}
+
+.cv-skill-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ombre);
+}
+
+.cv-skill-card h3 {
+    color: var(--bleu);
+    margin-bottom: 10px;
+}
+
+
+/* EXPÉRIENCE PROFESSIONNELLE */
+
+.experience-card {
+    padding: 20px;
+
+    background: var(--doux);
+
+    border-left: 4px solid var(--jaune);
+    border-radius: 8px;
+}
+
+.experience-card h3 {
+    color: var(--bleu);
+}
+
+.experience-label {
+    display: inline-block;
+
+    font-weight: bold;
+    margin: 8px 0;
+}
+
+
+/* CONTACT CV */
+
+.cv-contact {
+    background: var(--bleu);
+    color: white;
+
+    padding: 35px;
+    text-align: center;
+
+    border-radius: 12px;
+    margin-top: 40px;
+}
+
+.cv-contact h2 {
+    color: white;
+}
+
+.cv-contact .btn {
+    background: var(--jaune);
+    color: var(--bleu-fonce);
+
+    border-color: var(--jaune);
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   8. PAGE CONTACT
+===================================================== */
 
 .contact-container {
     width: 90%;
     max-width: 1100px;
+
     margin: 50px auto;
 }
 
 
-/* TITRE */
+/* INTRODUCTION */
 
 .contact-heading {
     text-align: center;
+
     max-width: 700px;
     margin: 0 auto 45px;
 }
@@ -578,17 +596,19 @@ textarea {
 }
 
 
-/* ORGANISATION */
+/* ORGANISATION DES COLONNES */
 
 .contact-grid {
     display: grid;
+
     grid-template-columns: 0.85fr 1.15fr;
+
     gap: 30px;
     align-items: start;
 }
 
 
-/* COORDONNEES */
+/* COORDONNÉES */
 
 .contact-info {
     background: var(--bleu);
@@ -612,7 +632,8 @@ textarea {
     gap: 15px;
 
     padding: 18px 0;
-    border-bottom: 1px solid rgba(255,255,255,0.2);
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
 
     overflow-wrap: anywhere;
 }
@@ -649,9 +670,9 @@ textarea {
     align-items: center;
     justify-content: center;
 
-    background: rgba(255,255,255,0.15);
-    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
 
+    border-radius: 50%;
     font-size: 20px;
 }
 
@@ -662,6 +683,7 @@ textarea {
     background: white;
 
     padding: 30px;
+
     border: 1px solid var(--bordure);
     border-radius: 15px;
 
@@ -681,9 +703,50 @@ textarea {
     margin: 0;
 }
 
-.contact-form input,
-.contact-form textarea {
-    background: #fafbfe;
+
+/* =====================================================
+   9. STYLES COMMUNS AUX FORMULAIRES
+===================================================== */
+
+form {
+    width: 100%;
+    max-width: 650px;
+
+    margin: 25px auto;
+}
+
+label {
+    display: block;
+
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input,
+textarea {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+
+    padding: 13px;
+    margin-bottom: 20px;
+
+    border: 1px solid var(--bordure);
+    border-radius: 7px;
+
+    font-size: 16px;
+    font-family: inherit;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--bleu);
+    border-color: var(--bleu);
+}
+
+textarea {
+    resize: vertical;
 }
 
 .contact-form button {
@@ -691,9 +754,180 @@ textarea {
 }
 
 
-/* RESPONSIVITE */
+/* =====================================================
+   10. PIED DE PAGE
+===================================================== */
+
+.footer {
+    width: 100%;
+
+    background: var(--bleu-fonce);
+    color: white;
+
+    text-align: center;
+
+    padding: 20px;
+    margin-top: auto;
+}
+
+.footer p {
+    margin: 0;
+}
+
+
+/* =====================================================
+   11. RESPONSIVITÉ : TABLETTES
+===================================================== */
+
+@media screen and (max-width: 900px) {
+
+    .header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .navbar {
+        gap: 18px;
+    }
+
+    .home-container {
+        gap: 30px;
+    }
+
+    .home-image {
+        flex-basis: 280px;
+    }
+
+    .home-image img {
+        width: 280px;
+        height: 330px;
+    }
+
+    .about-hero {
+        gap: 25px;
+    }
+
+    .contact-grid {
+        gap: 20px;
+    }
+
+}
+
+
+/* =====================================================
+   12. RESPONSIVITÉ : TÉLÉPHONES
+===================================================== */
 
 @media screen and (max-width: 768px) {
+
+    /* NAVIGATION */
+
+    .header {
+        padding: 18px 12px;
+        flex-direction: column;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .navbar {
+        width: 100%;
+        gap: 12px;
+    }
+
+    .navbar a {
+        font-size: 13px;
+    }
+
+
+    /* ACCUEIL */
+
+    .home-container {
+        flex-direction: column-reverse;
+        text-align: center;
+
+        margin: 35px auto;
+    }
+
+    .home-content h1 {
+        text-align: center;
+    }
+
+    .home-image {
+        flex: none;
+    }
+
+    .home-image img {
+        width: 250px;
+        height: 280px;
+    }
+
+    .home-buttons {
+        justify-content: center;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* À PROPOS */
+
+    .about-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .about-hero {
+        flex-direction: column;
+        text-align: center;
+
+        padding: 20px;
+    }
+
+    .about-image {
+        flex: none;
+    }
+
+    .about-image img {
+        width: 210px;
+        height: 240px;
+
+        margin: auto;
+    }
+
+    .about-section {
+        padding: 18px;
+    }
+
+    .tags {
+        justify-content: center;
+    }
+
+
+    /* PORTFOLIO */
+
+    .portfolio-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .cv-profile {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .cv-photo img {
+        margin: auto;
+    }
+
+    .cv-skills {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* CONTACT */
 
     .contact-grid {
         grid-template-columns: 1fr;
@@ -711,10 +945,50 @@ textarea {
 
 }
 
+
+/* =====================================================
+   13. RESPONSIVITÉ : PETITS ÉCRANS
+===================================================== */
+
 @media screen and (max-width: 400px) {
 
+    .navbar {
+        gap: 9px;
+    }
+
+    .navbar a {
+        font-size: 12px;
+    }
+
+    .home-container,
+    .about-container,
+    .portfolio-container,
     .contact-container {
         width: 94%;
+    }
+
+    .home-image img {
+        width: 210px;
+        height: 240px;
+    }
+
+    .home-buttons {
+        flex-direction: column;
+    }
+
+    .home-buttons .btn {
+        width: 100%;
+    }
+
+    .about-image img {
+        width: 180px;
+        height: 210px;
+    }
+
+    .about-section,
+    .cv-section,
+    .cv-profile {
+        padding: 17px;
     }
 
     .contact-info,
@@ -724,6 +998,39 @@ textarea {
 
     .contact-item {
         gap: 10px;
+    }
+
+}
+
+
+/* =====================================================
+   14. ACCESSIBILITÉ ET FINITIONS
+===================================================== */
+
+button,
+a,
+input,
+textarea {
+    font-family: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--jaune);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 
 }
