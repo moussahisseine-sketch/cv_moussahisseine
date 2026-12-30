@@ -1,0 +1,279 @@
+:root {
+  color-scheme: light;
+  --bleu: #123a78;
+  --jaune: #f2b81f;
+  --fond: #fff;
+  --texte: #1d2433;
+  --doux: #eef2f9;
+  --bordure: #ccd5e5;
+  --focus: #ffdf70;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
+  line-height: 1.6;
+  color: var(--texte);
+  background: var(--fond);
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding: 1rem clamp(1rem, 6vw, 5rem);
+  color: #fff;
+  background: var(--bleu);
+}
+
+header strong {
+  font-size: 1.15rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem 0.65rem;
+}
+
+nav a {
+  display: inline-block;
+  padding: 0.4rem 0.65rem;
+  border-radius: 0.25rem;
+  color: #fff;
+  text-decoration: none;
+}
+
+nav a[aria-current="page"] {
+  box-shadow: inset 0 -3px var(--jaune);
+}
+
+a {
+  color: var(--bleu);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+header a:focus-visible {
+  outline-color: #fff;
+}
+
+main {
+  width: min(100%, 72rem);
+  flex: 1;
+  margin-inline: auto;
+  padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1rem, 6vw, 4rem);
+}
+
+h1 {
+  margin: 0 0 1.25rem;
+  color: var(--bleu);
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  margin-top: 2.5rem;
+  color: var(--bleu);
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  line-height: 1.25;
+}
+
+h3 {
+  margin-top: 0;
+  color: var(--bleu);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.hero {
+  display: flex;
+  flex-wrap: wrap-reverse;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(1.5rem, 5vw, 3rem);
+  min-height: min(60vh, 38rem);
+}
+
+.hero > div {
+  flex: 1 1 18rem;
+}
+
+.hero img {
+  width: min(100%, 15rem);
+  height: auto;
+  flex: 0 1 15rem;
+  aspect-ratio: 1;
+  margin-inline: auto;
+  border: 0.5rem solid var(--jaune);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.btn {
+  display: inline-block;
+  min-height: 2.75rem;
+  margin: 0.25rem 0.5rem 0.25rem 0;
+  padding: 0.65rem 1.1rem;
+  border: 2px solid transparent;
+  border-radius: 0.4rem;
+  color: var(--texte);
+  background: var(--jaune);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--bleu);
+  text-decoration: none;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 0.3rem 0.9rem;
+  border-radius: 0.35rem;
+  background: var(--doux);
+}
+
+article {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--bordure);
+}
+
+article img {
+  width: min(100%, 14rem);
+  height: auto;
+  flex: 0 1 14rem;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+article div {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+form {
+  display: grid;
+  gap: 0.45rem;
+  width: min(100%, 32rem);
+  margin-top: 1.5rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #8b97ad;
+  border-radius: 0.4rem;
+  color: var(--texte);
+  background: #fff;
+  font: inherit;
+}
+
+textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+form .btn {
+  justify-self: start;
+  margin-top: 0.6rem;
+}
+
+footer {
+  padding: 1rem clamp(1rem, 6vw, 5rem);
+  background: var(--doux);
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+}
+
+footer a {
+  display: inline-block;
+  margin: 0.25rem 0 0.25rem 0.8rem;
+}
+
+@media (max-width: 38rem) {
+  header {
+    justify-content: center;
+    text-align: center;
+  }
+
+  nav {
+    width: 100%;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .hero > div {
+    flex-basis: 100%;
+  }
+
+  .hero img {
+    flex-basis: 12rem;
+    width: min(12rem, 70vw);
+  }
+
+  article img {
+    flex-basis: 100%;
+    width: 100%;
+    max-height: 16rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
